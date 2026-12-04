@@ -1,17 +1,5 @@
 import sys
- 
-def read_fasta(filename):
-    seqs = {}
-    name = None
-    with open(filename) as f:
-        for line in f:
-            line = line.rstrip()
-            if line.startswith(">"):
-                name = line[1:].split()[0]
-                seqs[name] = ""
-            else:
-                seqs[name] = seqs[name] + line
-    return seqs
+from fasta import read_fasta
  
 def n50(lengths):
     lengths = sorted(lengths, reverse=True)
@@ -33,3 +21,14 @@ print("contig 개수:", len(lengths))
 print("전체 길이:", sum(lengths))
 print("가장 긴 contig:", max(lengths))
 print("N50:", n50(lengths))
+
+# 모든 contig 길이를 내림차순으로 한 줄에 하나씩 저장
+out_file = "doc/contig_lengths.txt"
+if len(sys.argv) > 2:
+    out_file = sys.argv[2]
+
+with open(out_file, "w") as out:
+    for length in sorted(lengths, reverse=True):
+        out.write(str(length) + "\n")
+
+print("contig 길이 저장:", out_file)
